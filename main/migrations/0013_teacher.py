@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('full_name', models.CharField(max_length=255, verbose_name='ФИО учителя')),
                 ('photo', models.ImageField(upload_to='teachers/', verbose_name='Фотография')),
-                ('specialty', models.CharField(max_length=100, verbose_name='Специализация (напр. Фортепиано)')),
+                ('specialty', models.CharField(max_length=100, verbose_name='Специализация (напр. Математика)')),
                 ('experience', models.CharField(blank=True, max_length=100, verbose_name='Стаж/Регалии')),
                 ('description', models.TextField(blank=True, verbose_name='О себе')),
                 ('order', models.PositiveIntegerField(default=0, verbose_name='Порядок вывода')),

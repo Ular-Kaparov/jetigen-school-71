@@ -1,5 +1,5 @@
 from django.contrib import admin
-from . models import SiteSettings, Department, Event, Application, Reward, Teacher, Review, GalleryImage
+from . models import SiteSettings, Application, Reward, Teacher, Review, GalleryImage
 
 
 @admin.register(SiteSettings)
@@ -9,6 +9,12 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ('Основные настройки', {
             'fields': ('logo', 'logo_text', 'hero_image', 'title', 'subtitle')
         }),
+        ('Фоновые изображения страниц', {
+            'fields': (
+                'contacts_hero_image', 'reviews_hero_image', 'gallery_hero_image',
+                'teachers_hero_image', 'rewards_hero_image', 'mission_hero_image'
+            )
+        }),
         ('О школе', {
             'fields': ('about_title', 'about_description', 'about_image')
         }),
@@ -16,19 +22,6 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             'fields': ('address', 'phone', 'instagram_url', 'facebook_url', 'footer_copy')
         }),
     )
-
-
-@admin.register(Department)
-class DepartmentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'description')
-    search_fields = ('name',)
-
-
-@admin.register(Event)
-class EventAdmin(admin.ModelAdmin):
-    list_display = ('title', 'day', 'month', 'location')
-    list_filter = ('month',)
-    ordering = ('id',)
 
 
 @admin.register(Teacher)

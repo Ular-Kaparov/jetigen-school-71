@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(max_length=100, verbose_name='Имя ученика')),
                 ('phone', models.CharField(max_length=20, verbose_name='Номер телефона')),
-                ('instrument', models.CharField(blank=True, max_length=100, verbose_name='Инструмент/Отделение')),
+                ('instrument', models.CharField(blank=True, max_length=100, verbose_name='Отделение/Класс')),
                 ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Дата заявки')),
             ],
             options={

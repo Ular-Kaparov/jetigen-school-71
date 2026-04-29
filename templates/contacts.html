@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 
-{% block title %}Контакты - Музыкальная школа{% endblock %}
+{% block title %}Контакты - Общеобразовательная школа Жетиген{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center;">
+<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('{% if settings.contacts_hero_image %}{{ settings.contacts_hero_image.url }}{% else %}https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80{% endif %}'); background-size: cover; background-position: center;">
     <div class="hero-content">
         <div class="container">
             <h1>Контакты</h1>
-            <p>Свяжитесь с нами для записи на пробное занятие</p>
+            <p>Свяжитесь с нами для записи в школу и получения консультации</p>
         </div>
     </div>
 </section>
@@ -46,7 +46,7 @@
                                 <input type="tel" class="form-control" id="phone" name="phone" required>
                             </div>
                             <div class="mb-3">
-                                <label for="instrument" class="form-label">Инструмент/Отделение</label>
+                                <label for="instrument" class="form-label">Отделение/Класс</label>
                                 <select class="form-select" id="instrument" name="instrument">
                                     <option value="">Выберите направление...</option>
                                     {% for department in departments %}
@@ -129,9 +129,7 @@
 <section class="section bg-primary text-white">
     <div class="container text-center">
         <div class="fade-in">
-            <h2 class="mb-4">Готовы начать музыкальное путешествие?</h2>
-            <p class="lead mb-4">Запишитесь на пробное занятие прямо сейчас</p>
-            <a href="#application-form" class="btn btn-light btn-lg">Записаться бесплатно</a>
+            
         </div>
     </div>
 </section>

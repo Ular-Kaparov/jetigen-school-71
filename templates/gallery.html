@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}Галерея - Музыкальная школа{% endblock %}
+{% block title %}Галерея - Школа Жетиген{% endblock %}
 
 {% block content %}
-<section class="hero" style="height: 45vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center;">
+<section class="hero" style="height: 35vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('{% if settings.gallery_hero_image %}{{ settings.gallery_hero_image.url }}{% else %}https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80{% endif %}'); background-size: cover; background-position: center;">
     <div class="hero-content">
         <div class="container">
-            <h1>Фото-галерея</h1>
-            <p>Лучшие моменты наших концертных выступлений и мероприятий</p>
+            <h1>Медиа</h1>
+            <p>Лучшие моменты наших мероприятий</p>
         </div>
     </div>
 </section>
@@ -16,7 +16,7 @@
     <div class="container">
         <div class="section-title">
             <h2>Галерея мероприятий</h2>
-            <p>Смотрите недавние события и достижения нашей музыки</p>
+            <p>Смотрите недавние события и достижения нашей школы</p>
         </div>
 
         {% if gallery_images %}

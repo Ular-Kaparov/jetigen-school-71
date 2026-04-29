@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Миссия школы - {{ settings.logo_text|default:"Общеобразовательная школа Жетиген" }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="background-image: url('{% if settings.mission_hero_image %}{{ settings.mission_hero_image.url }}{% else %}https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80{% endif %}');">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Миссия нашей школы</h1>
+            <p>Формируем будущее через качественное образование и всестороннее развитие</p>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Content -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="mission-content fade-in">
+                    <div class="mission-statement mb-5">
+                        <h3>Основная миссия</h3>
+                        <p class="lead">Через многоязычное и STEAM обучение воспитать свободно говорящего на кыргызском, русском и английском языках, креативного, здорового человека, уважающего национальные ценности и традиции.</p>
+                    </div>
+
+                    <div class="row mission-values">
+                        <div class="col-lg-6 mx-auto">
+                            <div class="value-card h-100">
+                                <div class="value-icon">
+                                    <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                                </div>
+                                <h4>Качественное образование</h4>
+                                <p>Обеспечиваем высокий уровень преподавания и современных образовательных стандартов, создавая условия для всестороннего развития каждого ученика.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vision-section mt-5">
+                        <h3>Наше видение</h3>
+                        <p class="lead">Стать ведущей образовательной организацией, которая готовит конкурентоспособных, творческих и социально ответственных граждан своей страны.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="text-center">
+            <h2>Присоединяйтесь к нашей образовательной семье</h2>
+            <p class="lead mb-4">Мы приглашаем вас стать частью нашей школы и вместе строить будущее</p>
+            <a href="{% url 'contacts' %}" class="btn btn-primary btn-lg">Записаться в школу</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.4));
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.mission-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.mission-statement {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(52, 152, 219, 0.9));
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.value-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.value-icon {
+    margin-bottom: 1rem;
+}
+
+.vision-section {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .mission-statement {
+        padding: 1.5rem;
+    }
+    
+    .value-card {
+        padding: 1.5rem;
+    }
+}
+</style>
+{% endblock %}

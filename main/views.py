@@ -1,14 +1,12 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import SiteSettings, Department, Event, Application, Reward, Teacher, Review, GalleryImage
+from .models import SiteSettings, Application, Reward, Teacher, Review, GalleryImage
 from .forms import ApplicationForm, ReviewForm
 
 def get_context():
     """Базовый контент для всех страниц"""
     return {
         'settings': SiteSettings.objects.first(),
-        'departments': Department.objects.all(),
-        'events': Event.objects.all(),
         'rewards': Reward.objects.all().order_by('order'),
         'teachers': Teacher.objects.all().order_by('order'),
         'reviews': Review.objects.filter(is_published=True).order_by('-created_at'),
@@ -34,14 +32,6 @@ def home(request):
 def teachers(request):
     context = get_context()
     return render(request, 'teachers.html', context)
-
-def departments(request):
-    context = get_context()
-    return render(request, 'departments.html', context)
-
-def events(request):
-    context = get_context()
-    return render(request, 'events.html', context)
 
 def rewards(request):
     context = get_context()
@@ -91,3 +81,8 @@ def gallery(request):
     context = get_context()
     context['gallery_images'] = GalleryImage.objects.filter(is_published=True).order_by('-created_at')
     return render(request, 'gallery.html', context)
+
+
+def mission(request):
+    context = get_context()
+    return render(request, 'mission.html', context)

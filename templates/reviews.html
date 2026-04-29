@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Отзывы - Музыкальная школа{% endblock %}
+{% block title %}Отзывы - Общеобразовательная школа Жетиген{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center;">
+<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('{% if settings.reviews_hero_image %}{{ settings.reviews_hero_image.url }}{% else %}https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80{% endif %}'); background-size: cover; background-position: center;">
     <div class="hero-content">
         <div class="container">
             <h1>Отзывы</h1>

@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Наши награды - Музыкальная школа{% endblock %}
+{% block title %}Наши награды - Общеобразовательная школа Жетиген{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), url('https://images.unsplash.com/photo-1516280440614-37939bbacd24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center;">
+<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('{% if settings.rewards_hero_image %}{{ settings.rewards_hero_image.url }}{% else %}https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80{% endif %}'); background-size: cover; background-position: center;">
     <div class="hero-content">
         <div class="container">
             <h1>Наши достижения</h1>
@@ -18,7 +18,7 @@
     <div class="container">
         <div class="section-title fade-in">
             <h2>Награды и достижения</h2>
-            <p>Наши успехи в конкурсах и фестивалях</p>
+            <p>Наши успехи в конкурсах и олимпиадах</p>
         </div>
         
         <div class="row">
@@ -49,7 +49,7 @@
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Гран-при</h5>
-                        <p class="card-text">Международный конкурс юных музыкантов</p>
+                        <p class="card-text">Международная олимпиада школьников</p>
                     </div>
                 </div>
             </div>
@@ -61,7 +61,7 @@
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">1 место</h5>
-                        <p class="card-text">Республиканский конкурс пианистов</p>
+                        <p class="card-text">Республиканская олимпиада школьников</p>
                     </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">2 место</h5>
-                        <p class="card-text">Конкурс струнных инструментов</p>
+                        <p class="card-text">Региональный конкурс знаний</p>
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Лауреат</h5>
-                        <p class="card-text">Фестиваль музыкального искусства</p>
+                        <p class="card-text">Школьный фестиваль достижений</p>
                     </div>
                 </div>
             </div>
@@ -101,9 +101,6 @@
 <section class="section bg-primary text-white">
     <div class="container text-center">
         <div class="fade-in">
-            <h2 class="mb-4">Хотите стать частью наших успехов?</h2>
-            <p class="lead mb-4">Присоединяйтесь к нашей музыкальной семье</p>
-            <a href="{% url 'contacts' %}" class="btn btn-light btn-lg">Записаться на пробное занятие</a>
         </div>
     </div>
 </section>

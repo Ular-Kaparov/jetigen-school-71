@@ -1,4 +1,4 @@
-// JavaScript для музыкальной школы
+// JavaScript для сайта школы
 
 document.addEventListener('DOMContentLoaded', function() {
     // Navbar scroll effect
@@ -128,8 +128,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Music note animation
-    createMusicNotes();
 });
 
 // Notification system
@@ -179,37 +177,6 @@ function createLightbox(src, alt) {
     });
 }
 
-// Music notes animation
-function createMusicNotes() {
-    const notes = ['♪', '♫', '♬', '♩'];
-    const colors = ['#e74c3c', '#f39c12', '#3498db', '#2ecc71'];
-    
-    setInterval(() => {
-        if (Math.random() > 0.7) {
-            const note = document.createElement('div');
-            note.textContent = notes[Math.floor(Math.random() * notes.length)];
-            note.style.cssText = `
-                position: fixed;
-                left: ${Math.random() * 100}vw;
-                top: 100vh;
-                font-size: ${20 + Math.random() * 20}px;
-                color: ${colors[Math.floor(Math.random() * colors.length)]};
-                opacity: 0.7;
-                pointer-events: none;
-                z-index: 1;
-                animation: floatUp 3s ease-out forwards;
-            `;
-            
-            document.body.appendChild(note);
-            
-            // Remove note after animation
-            setTimeout(() => {
-                note.remove();
-            }, 3000);
-        }
-    }, 2000);
-}
-
 // Add floating animation
 const style = document.createElement('style');
 style.textContent = `
@@ -253,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 100);
 });
 
-// Print styles for music sheets
+// Print styles for pages
 window.addEventListener('beforeprint', function() {
     document.body.classList.add('printing');
 });

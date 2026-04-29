@@ -1,4 +1,4 @@
-/* Дополнительные стили для музыкальной школы */
+/* Дополнительные стили для школы */
 
 /* Анимации */
 @keyframes fadeInUp {
@@ -42,7 +42,7 @@
 /* Hero секция */
 .hero {
     height: 100vh;
-    background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)),
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)),
                 url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
     background-size: cover;
     background-position: center;
@@ -84,45 +84,6 @@
     transform: scale(1.05);
 }
 
-/* Стили для карточек мероприятий */
-.event-card {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    text-align: center;
-    padding: 2rem;
-    transition: all 0.3s ease;
-}
-
-.event-card:hover {
-    transform: scale(1.05);
-}
-
-.event-date {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--accent-color);
-}
-
-/* Стили для карточек отделений */
-.department-card {
-    text-align: center;
-    padding: 2rem;
-    background: white;
-    transition: all 0.3s ease;
-}
-
-.department-card i {
-    font-size: 3rem;
-    color: var(--accent-color);
-    margin-bottom: 1rem;
-    transition: all 0.3s ease;
-}
-
-.department-card:hover i {
-    color: var(--secondary-color);
-    transform: scale(1.1);
-}
 
 /* Стили для карточек наград */
 .reward-card {
@@ -239,11 +200,7 @@ footer {
     box-shadow: 0 15px 35px rgba(0,0,0,0.2);
 }
 
-/* Специальные эффекты для музыкальной темы */
-.music-note {
-    display: inline-block;
-    animation: pulse 2s infinite;
-}
+/* Специальные эффекты */
 
 /* Стили для форм */
 .form-control:focus {
